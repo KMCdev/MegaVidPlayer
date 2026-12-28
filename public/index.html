@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta
+      name="description"
+      content="MegaVidPlayer streams public MEGA file and folder links through this computer, straight to your browser — no video files saved to disk."
+    >
+    <title>MegaVidPlayer — local MEGA video player</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/" aria-label="MegaVidPlayer home">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="brand-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#6ff2c8"></stop>
+                <stop offset="0.55" stop-color="#38bdf8"></stop>
+                <stop offset="1" stop-color="#7c8cff"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#brand-grad)"></rect>
+            <path d="M16.2 12.4v15.2L28 20 16.2 12.4Z" fill="#05131c"></path>
+            <circle cx="31.5" cy="10.5" r="3.1" fill="#ffb35c" stroke="#07131c" stroke-width="1.6"></circle>
+          </svg>
+          <span class="brand-text">MegaVid<span>Player</span></span>
+        </a>
+        <span class="badge-local">
+          <span class="badge-dot" aria-hidden="true"></span>
+          local · private
+        </span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MEGA link → your browser</p>
+          <h1 id="hero-title">Paste a MEGA link. <span class="grad-text">Press play.</span></h1>
+          <p class="lede">
+            Video streams through this computer straight into your browser — no video files are saved
+            to disk. MEGA's own transfer quota still applies.
+          </p>
+        </div>
+
+        <form class="link-form" id="open-form" novalidate>
+          <label class="field-label" for="mega-link">MEGA file or folder link</label>
+          <div class="link-row">
+            <div class="input-shell">
+              <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"></path>
+                <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"></path>
+              </svg>
+              <input
+                id="mega-link"
+                name="url"
+                type="text"
+                inputmode="url"
+                placeholder="https://mega.nz/file/..."
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="go"
+                aria-describedby="link-hint"
+              >
+            </div>
+            <button class="btn btn-primary" id="watch-button" type="submit">
+              <span id="watch-label">Watch</span>
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 4.5v15l12.5-7.5L7 4.5Z"></path>
+              </svg>
+            </button>
+          </div>
+          <p class="hint" id="link-hint">
+            Public file and folder links only. Password-protected links aren't supported.
+          </p>
+        </form>
+
+        <div class="status" id="status-region" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="status-text"></span>
+        </div>
+
+        <div class="alert alert-error" id="error-region" role="alert" hidden>
+          <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 9v4"></path>
+            <path d="M12 17h.01"></path>
+            <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+          </svg>
+          <div class="alert-body">
+            <p class="alert-title" id="error-title"></p>
+            <p class="alert-text" id="error-text"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="result" id="result" hidden aria-label="Player">
+        <aside class="panel folder-panel" id="folder-panel" hidden aria-labelledby="folder-name">
+          <div class="panel-head">
+            <p class="eyebrow">Folder</p>
+            <h2 class="panel-title" id="folder-name"></h2>
+            <p class="panel-meta" id="folder-meta"></p>
+            <p class="panel-note" id="folder-note">Pick a video to start watching.</p>
+          </div>
+          <ul class="folder-list" id="folder-list"></ul>
+        </aside>
+
+        <section class="panel viewer-panel" id="viewer-panel" hidden aria-labelledby="viewer-name">
+          <header class="viewer-head">
+            <div class="viewer-title">
+              <p class="eyebrow" id="viewer-eyebrow">Now playing</p>
+              <h2 class="viewer-name" id="viewer-name"></h2>
+              <p class="viewer-meta">
+                <span class="viewer-path" id="viewer-path" hidden></span>
+                <span class="meta-chip" id="viewer-size"></span>
+                <span class="meta-chip" id="viewer-format"></span>
+              </p>
+            </div>
+            <div class="viewer-actions">
+              <span class="player-chip">
+                <span class="player-chip-label">Player</span>
+                <strong id="player-name">—</strong>
+              </span>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                id="shuffle-button"
+                title="Pick a different player at random"
+                disabled
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M16 3h5v5"></path>
+                  <path d="M4 20 21 3"></path>
+                  <path d="M21 16v5h-5"></path>
+                  <path d="m15 15 6 6"></path>
+                  <path d="m4 4 5 5"></path>
+                </svg>
+                <span>Shuffle player</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="stage" id="stage" aria-label="Video player"></div>
+
+          <p class="stage-note" id="stage-note" hidden></p>
+
+          <div class="alert alert-error alert-inline" id="playback-error" role="alert" hidden>
+            <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+              <path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path>
+            </svg>
+            <div class="alert-body">
+              <p class="alert-title">Playback problem</p>
+              <p class="alert-text" id="playback-error-text"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="landing" id="landing" aria-labelledby="landing-title">
+        <div class="landing-head">
+          <h2 class="landing-title" id="landing-title">How it works</h2>
+          <p class="landing-sub">A small local player with a few strong opinions.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"></path>
+                <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"></path>
+              </svg>
+            </span>
+            <h3>One link, one click</h3>
+            <p>Paste a public MEGA file link, hit Enter, and the video starts streaming. Nothing to install or configure.</p>
+          </article>
+          <article class="card card-warm">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M16 3h5v5"></path>
+                <path d="M4 20 21 3"></path>
+                <path d="M21 16v5h-5"></path>
+                <path d="m15 15 6 6"></path>
+                <path d="m4 4 5 5"></path>
+              </svg>
+            </span>
+            <h3>A different player every time</h3>
+            <p>Each playback is handed at random to Native HTML5, Plyr, Video.js or ArtPlayer. Not feeling it? Shuffle for another.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <h3>Folders welcome</h3>
+            <p>Open a whole MEGA folder, browse nested videos with sizes and formats, and pick one. Unsupported files are flagged up front.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3>Stays on this PC</h3>
+            <p>Loopback only, no accounts, no uploads, no video files written to disk, and links are never logged or kept after a restart.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>
+          MegaVidPlayer is an unofficial personal project for local use — not affiliated with or
+          endorsed by MEGA. Stream only content you're authorized to access, and respect MEGA's
+          terms and transfer quota.
+        </p>
+        <p>
+          Playback depends on the codecs built into your browser: MP4 (H.264) and WebM work best,
+          MOV and others vary, and MKV, AVI and similar containers aren't supported.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

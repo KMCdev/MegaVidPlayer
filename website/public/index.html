@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>MegaVidPlayer — local MEGA video player</title>
+    <meta
+      name="description"
+      content="Paste a public MEGA link and press play. MegaVidPlayer is a tiny local player for public MEGA files and folders: decrypted in memory, streamed over 127.0.0.1, never written to disk."
+    >
+    <meta name="theme-color" content="#05080f">
+    <link rel="canonical" href="https://megavidplayer.web.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MegaVidPlayer">
+    <meta property="og:title" content="MegaVidPlayer — local MEGA video player">
+    <meta
+      property="og:description"
+      content="A tiny local player for public MEGA files and folders. Decrypted in memory, streamed over 127.0.0.1, never written to disk."
+    >
+    <meta property="og:url" content="https://megavidplayer.web.app/">
+    <meta property="og:image" content="https://megavidplayer.web.app/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta
+      property="og:image:alt"
+      content="MegaVidPlayer — Paste a MEGA link. Press play. A tiny local player for public MEGA files and folders."
+    >
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MegaVidPlayer — local MEGA video player">
+    <meta
+      name="twitter:description"
+      content="A tiny local player for public MEGA files and folders. Decrypted in memory, streamed over 127.0.0.1, never written to disk."
+    >
+    <meta name="twitter:image" content="https://megavidplayer.web.app/og.png">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="MegaVidPlayer — back to top">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="brand-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#6ff2c8"></stop>
+                <stop offset="0.55" stop-color="#38bdf8"></stop>
+                <stop offset="1" stop-color="#7c8cff"></stop>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#brand-grad)"></rect>
+            <path d="M25.5 19.5v25l19-12.5-19-12.5Z" fill="#05131c"></path>
+            <circle cx="50" cy="15" r="5" fill="#ffb35c" stroke="#07131c" stroke-width="2.5"></circle>
+          </svg>
+          <span class="brand-word">MegaVid<span class="brand-accent">Player</span></span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle-box" aria-hidden="true">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+            <li><a class="nav-link" href="#players">Players</a></li>
+            <li><a class="nav-link" href="#privacy">Privacy</a></li>
+            <li><a class="nav-link" href="#formats">Formats</a></li>
+            <li><a class="nav-link" href="#quick-start">Quick start</a></li>
+            <li><a class="nav-link" href="#faq">FAQ</a></li>
+          </ul>
+          <a
+            class="btn btn-ghost btn-sm nav-cta"
+            href="https://github.com/KMCdev/MegaVidPlayer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+              ></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div class="hero-copy reveal">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MEGA link → your browser</p>
+            <h1 id="hero-title">Paste a MEGA link. <span class="grad-text">Press play.</span></h1>
+            <p class="lede">
+              A tiny local player for public MEGA files and folders. Decrypted in memory, streamed
+              over 127.0.0.1, never written to disk.
+            </p>
+            <div class="hero-actions">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/KMCdev/MegaVidPlayer"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>View on GitHub</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M7 17 17 7M9 7h8v8"></path>
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#quick-start">Read the quick start</a>
+            </div>
+            <ul class="chips" aria-label="At a glance">
+              <li class="chip"><span class="chip-dot chip-dot--mint" aria-hidden="true"></span>Node 22.18+ / 24.11+</li>
+              <li class="chip"><span class="chip-dot chip-dot--cyan" aria-hidden="true"></span>Windows · macOS · Linux</li>
+              <li class="chip"><span class="chip-dot chip-dot--warm" aria-hidden="true"></span>No accounts · no telemetry</li>
+            </ul>
+            <p class="honest-note">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 11v5M12 7.4h.01"></path>
+              </svg>
+              <span>No hosted demo — MegaVidPlayer runs on your computer. That’s the point.</span>
+            </p>
+          </div>
+
+          <figure
+            class="deck reveal"
+            id="player-deck"
+            data-player="native"
+            aria-label="Player deck — interactive stage preview, not real playback"
+          >
+            <div class="deck-float deck-token" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <span>256-bit token · 30 min idle</span>
+            </div>
+
+            <div class="deck-float deck-folder" aria-hidden="true">
+              <div class="folder-head">
+                <svg class="folder-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"></path>
+                </svg>
+                <div>
+                  <p class="folder-name">holiday-clips</p>
+                  <p class="folder-meta">MEGA folder · 4 videos</p>
+                </div>
+              </div>
+              <ul class="folder-rows">
+                <li class="folder-row">
+                  <span class="folder-dot folder-dot--ok"></span>
+                  <span class="folder-file">intro.mp4</span>
+                  <span class="folder-size">18.4 MB</span>
+                </li>
+                <li class="folder-row">
+                  <span class="folder-dot folder-dot--ok"></span>
+                  <span class="folder-file">replay.webm</span>
+                  <span class="folder-size">4.1 MB</span>
+                </li>
+                <li class="folder-row folder-row--off">
+                  <span class="folder-dot"></span>
+                  <span class="folder-file">archive.mkv</span>
+                  <span class="folder-size">disabled</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="deck-frame">
+              <div class="deck-bar" aria-hidden="true">
+                <span class="deck-dots"><i></i><i></i><i></i></span>
+                <span class="deck-url">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"></path>
+                    <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"></path>
+                  </svg>
+                  <span class="deck-url-text">mega.nz/file/9fK2q…<span class="deck-url-key">#••••••</span></span>
+                </span>
+                <span class="deck-watch">
+                  <span>Watch</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="deck-stage" aria-hidden="true">
+                <span class="stage-sky"></span>
+                <span class="stage-beam"></span>
+                <span class="stage-orb"></span>
+                <span class="stage-rings"></span>
+                <span class="stage-scan"></span>
+                <span class="stage-vignette"></span>
+                <span class="stage-play">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                  </svg>
+                </span>
+                <span class="stage-tag">Stage preview</span>
+                <span class="player-chip">
+                  <span class="player-chip-label">Player</span>
+                  <span class="player-chip-value" id="deck-player-name">Native HTML5</span>
+                </span>
+                <div class="stage-bottom">
+                  <div class="deck-track">
+                    <span class="deck-buffer"></span>
+                    <span class="deck-progress"></span>
+                    <span class="deck-knob"></span>
+                  </div>
+                  <div class="deck-controls">
+                    <svg class="ctrl-icon ctrl-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                    </svg>
+                    <svg class="ctrl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M5 5.5v13l8.5-6.5L5 5.5Z"></path>
+                      <path d="M17.5 5.5v13"></path>
+                    </svg>
+                    <span class="deck-time">00:42 <span class="deck-time-sep">/</span> 02:10</span>
+                    <span class="deck-ctrl-right">
+                      <svg class="ctrl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"></path>
+                        <path d="M15.5 9a4 4 0 0 1 0 6"></path>
+                      </svg>
+                      <svg class="ctrl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+                        <circle cx="15" cy="7" r="2"></circle>
+                        <circle cx="9" cy="17" r="2"></circle>
+                      </svg>
+                      <svg class="ctrl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="sr-only" id="shuffle-status" role="status" aria-live="polite"></p>
+
+            <figcaption class="deck-caption">
+              <p class="deck-caption-text">
+                <span class="deck-caption-dot" aria-hidden="true"></span>
+                <span
+                  >Stage preview — not real playback. Shuffle does what the app’s Shuffle button does:
+                  picks one of the other three players at random.</span
+                >
+              </p>
+              <button class="btn btn-shuffle" id="shuffle-player" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M3 7h3.2c4.2 0 6.4 10 10.6 10H20"></path>
+                  <path d="M3 17h3.2c1.6 0 2.8-1.3 3.9-3"></path>
+                  <path d="M14.6 8.3c.9-.8 1.5-1.3 2.6-1.3H20"></path>
+                  <path d="m17.5 4 3 3-3 3"></path>
+                  <path d="m17.5 14 3 3-3 3"></path>
+                </svg>
+                <span>Shuffle player</span>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="stats-band" aria-label="MegaVidPlayer at a glance">
+        <ul class="stats">
+          <li class="stat reveal">
+            <span class="stat-value">4</span>
+            <span class="stat-label">players, picked at random</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value">0</span>
+            <span class="stat-label">files written to disk</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value">1</span>
+            <span class="stat-label">runtime dependency</span>
+          </li>
+          <li class="stat reveal">
+            <span class="stat-value stat-value--addr">127.0.0.1</span>
+            <span class="stat-label">loopback only</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="how-it-works" aria-labelledby="how-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>How it works</p>
+          <h2 id="how-title">Link in, frames out. <span class="grad-text">Nothing in between.</span></h2>
+          <p class="section-lede">
+            One small Node server on your machine sits between the browser and MEGA. Four hops, no
+            upload, no temp files.
+          </p>
+        </header>
+
+        <ol class="steps">
+          <li class="step card reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="step-title">Paste a link</h3>
+            <p>
+              Drop in a public MEGA file or folder URL — <code class="inline-code">mega.nz</code> or
+              <code class="inline-code">mega.co.nz</code>. It’s validated locally; password-protected
+              links never leave the page.
+            </p>
+          </li>
+          <li class="step card reveal">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="step-title">Resolve &amp; mint tokens</h3>
+            <p>
+              The Node server resolves the link with <code class="inline-code">megajs</code> and
+              mints an opaque 256-bit media token for each playable item. Tokens live in RAM only.
+            </p>
+          </li>
+          <li class="step card reveal">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="step-title">Stream &amp; decrypt (HTTP Range)</h3>
+            <p>
+              The server asks MEGA for the requested byte range over HTTPS, decrypts it in memory and
+              pipes it back. Seeking uses standard Range requests (206); bad ranges get 416.
+            </p>
+          </li>
+          <li class="step card reveal">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3 class="step-title">Press play</h3>
+            <p>
+              The browser plays the stream through one of four players, picked at random. Nothing is
+              written to disk on either side.
+            </p>
+          </li>
+        </ol>
+
+        <div class="arch card reveal" role="group" aria-label="Architecture: from your browser to MEGA">
+          <div class="arch-flow">
+            <span class="arch-node arch-node--start">Your browser</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">same-origin fetch</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node arch-node--node">Node server · 127.0.0.1</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node">HTTPS (MEGA only)</span>
+            <span class="arch-arrow" aria-hidden="true">→</span>
+            <span class="arch-node arch-node--mega">MEGA</span>
+          </div>
+          <p class="arch-note">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+              <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <span>Outbound allowlist: mega.nz / mega.co.nz. Redirects refused.</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="players" aria-labelledby="players-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Players</p>
+          <h2 id="players-title">Four players, <span class="grad-text">zero favourites.</span></h2>
+          <p class="section-lede">
+            Every playback rolls the dice before it mounts. Four engines, one browser
+            <code class="inline-code">&lt;video&gt;</code> element underneath, no favourites — and the
+            pick happens on your machine, not on a server.
+          </p>
+        </header>
+
+        <ul class="facts">
+          <li class="fact reveal">
+            <span class="fact-mark" aria-hidden="true"></span>
+            <p>
+              <strong>Uniform random pick.</strong> A player is chosen right before every playback
+              using <code class="inline-code">crypto.getRandomValues</code> with rejection sampling —
+              no modulo bias.
+            </p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-mark" aria-hidden="true"></span>
+            <p>
+              <strong>Shuffle, without re-resolving.</strong> Shuffle picks uniformly from the other
+              three, destroys the current player and mounts a fresh one for the same file — no second
+              <code class="inline-code">/api/open</code> call.
+            </p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-mark" aria-hidden="true"></span>
+            <p>
+              <strong>Force one if you like.</strong> Add
+              <code class="inline-code">?player=native</code>,
+              <code class="inline-code">?player=plyr</code>,
+              <code class="inline-code">?player=videojs</code> or
+              <code class="inline-code">?player=artplayer</code> to the app URL; Shuffle is disabled.
+              Unknown values are ignored.
+            </p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-mark" aria-hidden="true"></span>
+            <p>
+              <strong>Lazy local assets.</strong> Only the chosen player’s CSS and JS are fetched, on
+              first use, from <code class="inline-code">/vendor/…</code> on the local server. Native
+              fetches nothing.
+            </p>
+          </li>
+          <li class="fact reveal">
+            <span class="fact-mark" aria-hidden="true"></span>
+            <p>
+              <strong>Safe fallback.</strong> If a vendor script fails to load or takes longer than
+              15 seconds, the app falls back to Native HTML5 with a note above the stage.
+            </p>
+          </li>
+        </ul>
+
+        <div class="player-grid">
+          <article class="player-card card reveal" data-accent="mint">
+            <div class="player-card-head">
+              <span class="player-dot" aria-hidden="true"></span>
+              <code class="player-id">?player=native</code>
+            </div>
+            <h3>Native HTML5</h3>
+            <p class="player-meta">Built-in controls · zero assets</p>
+            <p class="player-desc">
+              The browser’s own video controls. No script, no stylesheet, no vendor request — and the
+              automatic fallback when another player can’t load.
+            </p>
+          </article>
+          <article class="player-card card reveal" data-accent="cyan">
+            <div class="player-card-head">
+              <span class="player-dot" aria-hidden="true"></span>
+              <code class="player-id">?player=plyr</code>
+            </div>
+            <h3>Plyr</h3>
+            <p class="player-meta">Plyr 3.8.5 · MIT · vendored locally</p>
+            <p class="player-desc">
+              Its icon sprite and <code class="inline-code">blank.mp4</code> are vendored locally so
+              Plyr never calls <code class="inline-code">cdn.plyr.io</code>. Marked deprecated on
+              npm; pinned here as one of the four.
+            </p>
+          </article>
+          <article class="player-card card reveal" data-accent="peri">
+            <div class="player-card-head">
+              <span class="player-dot" aria-hidden="true"></span>
+              <code class="player-id">?player=videojs</code>
+            </div>
+            <h3>Video.js</h3>
+            <p class="player-meta">Video.js 8.24.1 · Apache-2.0</p>
+            <p class="player-desc">
+              Pinned to the 8.x line while upstream’s current major is 10.x, because the adapter
+              targets the 8.x API. The icon font is embedded in the vendored CSS.
+            </p>
+          </article>
+          <article class="player-card card reveal" data-accent="warm">
+            <div class="player-card-head">
+              <span class="player-dot" aria-hidden="true"></span>
+              <code class="player-id">?player=artplayer</code>
+            </div>
+            <h3>ArtPlayer</h3>
+            <p class="player-meta">ArtPlayer 5.4.0 · MIT · CSS in JS</p>
+            <p class="player-desc">
+              Its CSS is bundled inside the JavaScript file, so the player loads as a single vendored
+              script from <code class="inline-code">public/vendor/artplayer/</code>.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="privacy" aria-labelledby="privacy-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Privacy</p>
+          <h2 id="privacy-title">Your link stays <span class="grad-text">on your machine.</span></h2>
+          <p class="section-lede">
+            MegaVidPlayer is built to run locally, for one person on one machine. The whole design
+            follows from that: loopback only, memory only, nothing to sign up for.
+          </p>
+        </header>
+
+        <div class="privacy-grid">
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M8 20h8M12 16v4"></path>
+              </svg>
+            </span>
+            <h3>Loopback only</h3>
+            <p>
+              The server listens on <code class="inline-code">127.0.0.1</code> and rejects any Host
+              header other than <code class="inline-code">127.0.0.1:&lt;port&gt;</code> or
+              <code class="inline-code">localhost:&lt;port&gt;</code> (403).
+              <code class="inline-code">/api/open</code> must also carry a matching Origin header;
+              anything else is refused. That blocks DNS-rebinding and cross-site calls, and other
+              machines on your network can’t reach it.
+            </p>
+          </article>
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Z"></path>
+                <path d="M4 7v10c0 1.7 3.6 3 8 3 1.1 0 2.1-.1 3-.3"></path>
+                <path d="M20 7v5"></path>
+                <path d="M3 3l18 18"></path>
+              </svg>
+            </span>
+            <h3>Nothing stored, nothing logged</h3>
+            <p>
+              No <code class="inline-code">localStorage</code>, no
+              <code class="inline-code">sessionStorage</code>, no cookies, no history or URL writes —
+              the pasted link stays in the input box. The server never logs links, keys, tokens or
+              raw upstream errors.
+            </p>
+          </article>
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--peri" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <circle cx="8" cy="16" r="4"></circle>
+                <path d="m10.8 13.2 8.7-8.7"></path>
+                <path d="m16.5 7.5 2.5 2.5"></path>
+                <path d="m19 5 2 2"></path>
+              </svg>
+            </span>
+            <h3>RAM-only media tokens</h3>
+            <p>
+              Random 256-bit tokens (43-character base64url) guard every
+              <code class="inline-code">/media/&lt;token&gt;</code> URL. They live 30 minutes idle and
+              12 hours absolute, with 6 active streams per token and 32 globally. Tokens never leave
+              memory.
+            </p>
+          </article>
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--warm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M3 3l18 18"></path>
+                <path d="M8.5 6.3A5 5 0 0 1 17.5 9a4 4 0 0 1 3 6.2"></path>
+                <path d="M6.3 8.6A4 4 0 0 0 7 16.5h9"></path>
+              </svg>
+            </span>
+            <h3>No external page requests</h3>
+            <p>
+              No CDNs, remote fonts, analytics or third-party images. System fonts only, and every
+              asset — including Plyr’s icon sprite and <code class="inline-code">blank.mp4</code> —
+              is served from the local origin.
+            </p>
+          </article>
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.7 4.1-1.3 7-5.3 7-9.7V6l-7-3Z"></path>
+                <path d="m9 12 2.2 2.2L15.5 10"></path>
+              </svg>
+            </span>
+            <h3>Defensive headers</h3>
+            <p>
+              Every app response carries a strict CSP, <code class="inline-code">nosniff</code>,
+              <code class="inline-code">Referrer-Policy: no-referrer</code>,
+              <code class="inline-code">X-Frame-Options: DENY</code> and
+              <code class="inline-code">Cross-Origin-Resource-Policy: same-origin</code>.
+            </p>
+          </article>
+          <article class="privacy-card card reveal">
+            <span class="privacy-icon pico--mint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path>
+                <circle cx="15" cy="7" r="2"></circle>
+                <circle cx="9" cy="17" r="2"></circle>
+              </svg>
+            </span>
+            <h3>Bounded input</h3>
+            <p>
+              Request bodies capped at 16 KiB, links at 4096 characters, static files served from an
+              explicit allowlist, outbound HTTPS to MEGA hosts only (redirects refused), and generic
+              error text out.
+            </p>
+          </article>
+        </div>
+
+        <p class="privacy-foot">
+          <span class="privacy-foot-dot" aria-hidden="true"></span>
+          One runtime dependency (<code class="inline-code">megajs</code> 1.3.10). No build step, no
+          accounts, no API keys, no database, no telemetry.
+        </p>
+      </section>
+
+      <section class="section" id="formats" aria-labelledby="formats-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Formats &amp; limits</p>
+          <h2 id="formats-title">Play what <span class="grad-text">the browser can decode.</span></h2>
+          <p class="section-lede">
+            MegaVidPlayer reads filename extensions, not codecs. The actual decoding is done by your
+            browser’s own video element — the same for all four players.
+          </p>
+        </header>
+
+        <div class="formats-grid">
+          <article class="formats-card card reveal">
+            <h3 class="formats-label">Playable containers</h3>
+            <ul class="pill-list" aria-label="Playable containers">
+              <li><span class="pill pill--ok">MP4</span></li>
+              <li><span class="pill pill--ok">M4V</span></li>
+              <li><span class="pill pill--ok">WebM</span></li>
+              <li><span class="pill pill--ok">OGV</span></li>
+              <li>
+                <span class="pill pill--ok pill--warn">MOV <small>varies by browser</small></span>
+              </li>
+              <li>
+                <span class="pill pill--ok pill--warn">OGG <small>may be audio-only</small></span>
+              </li>
+            </ul>
+
+            <h3 class="formats-label formats-label--sub">Listed, but disabled</h3>
+            <ul class="pill-list" aria-label="Listed but disabled">
+              <li><span class="pill pill--off">MKV</span></li>
+              <li><span class="pill pill--off">AVI</span></li>
+              <li><span class="pill pill--off">WMV</span></li>
+              <li><span class="pill pill--off">FLV</span></li>
+              <li><span class="pill pill--off">MPG/MPEG</span></li>
+              <li><span class="pill pill--off">TS/M2TS</span></li>
+              <li><span class="pill pill--off">3GP</span></li>
+            </ul>
+            <p class="formats-note">
+              Inside a folder, unsupported videos are still listed with the reason shown — e.g.
+              “MKV is not playable in browsers.” Identification is by extension only; the server never
+              inspects container bytes or codecs. For the widest support, remux or transcode to
+              <strong>MP4 (H.264 + AAC)</strong> or <strong>WebM</strong>. MegaVidPlayer does not
+              transcode.
+            </p>
+          </article>
+
+          <div class="limits-col">
+            <ul class="limits">
+              <li class="limit card reveal">
+                <span class="limit-k">Folder limits</span>
+                <span class="limit-v">200 videos · depth 12 · 20,000 nodes</span>
+                <p>Exceeding any of them returns 413 <code class="inline-code">FOLDER_TOO_LARGE</code>. Share a subfolder or use direct links.</p>
+              </li>
+              <li class="limit card reveal">
+                <span class="limit-k">Timeouts</span>
+                <span class="limit-v">30 s to resolve · 30 s to first byte · 30 s stall abort</span>
+                <p>A stream that goes quiet mid-transfer is destroyed, the upstream is stopped and the slot is released.</p>
+              </li>
+              <li class="limit card reveal">
+                <span class="limit-k">Ranges</span>
+                <span class="limit-v">206 Partial Content · 416 for unsatisfiable ranges</span>
+                <p>Seeking uses standard HTTP Range requests, so the server fetches only the bytes you need.</p>
+              </li>
+              <li class="limit card reveal">
+                <span class="limit-k">MEGA quota</span>
+                <span class="limit-v">429 + Retry-After, clamped to 1–3600 s (default 60)</span>
+                <p>MEGA’s transfer quota still applies. When MEGA rate-limits, the app says so cleanly instead of working around it.</p>
+              </li>
+            </ul>
+
+            <aside class="callout reveal" aria-label="Password-protected links">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+              <p>
+                <strong>Password-protected links are refused before any network request.</strong>
+                A link hash starting with <code class="inline-code">P!</code> is detected locally and
+                rejected with <code class="inline-code">PASSWORD_UNSUPPORTED</code>.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quick-start" aria-labelledby="quick-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Quick start</p>
+          <h2 id="quick-title">From clone to play <span class="grad-text">in four commands.</span></h2>
+          <p class="section-lede">
+            Requirements: <strong>Node.js 22.18.0+</strong> on the 22.x line or
+            <strong>24.11.0+</strong> (odd-numbered 23.x is not supported) plus a modern browser.
+            Windows, macOS and Linux all work.
+          </p>
+        </header>
+
+        <div class="quick-grid">
+          <div class="terminal reveal" role="group" aria-labelledby="terminal-title">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal-title" id="terminal-title">terminal — MegaVidPlayer</span>
+              <button
+                class="copy-btn"
+                id="copy-commands"
+                type="button"
+                data-copy-target="quick-commands"
+                aria-describedby="copy-status"
+              >
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                </svg>
+                <span class="copy-btn-label">Copy</span>
+              </button>
+            </div>
+            <pre
+              class="terminal-body"
+              tabindex="0"
+              aria-label="Quick start commands"
+            ><code id="quick-commands"><span class="t-line"><span class="t-bin">git</span> clone https://github.com/KMCdev/MegaVidPlayer.git</span>
+<span class="t-line"><span class="t-bin">cd</span> MegaVidPlayer</span>
+<span class="t-line"><span class="t-bin">npm</span> install --omit=dev</span>
+<span class="t-line"><span class="t-bin">npm</span> start</span></code></pre>
+            <p class="terminal-after">
+              Then open <code class="inline-code">http://127.0.0.1:4173/</code> — the server prints
+              the URL it bound to.
+            </p>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="quick-notes">
+            <article class="note-card reveal">
+              <h3 class="note-k">Windows shortcut</h3>
+              <p>
+                Double-click <code class="inline-code">start.bat</code>. It checks the runtime
+                dependency tree, installs it if incomplete, starts the server and pauses when it
+                exits.
+              </p>
+            </article>
+            <article class="note-card reveal">
+              <h3 class="note-k">Ports</h3>
+              <p>
+                Default <code class="inline-code">4173</code>. If it’s taken, the next 20 ports
+                (4174–4193) are tried. <code class="inline-code">PORT=&lt;n&gt;</code> picks another;
+                <code class="inline-code">PORT=0</code> lets the OS choose.
+              </p>
+            </article>
+            <article class="note-card reveal">
+              <h3 class="note-k">No auto-open</h3>
+              <p>
+                <code class="inline-code">MEGVID_NO_OPEN=1</code> or
+                <code class="inline-code">--no-open</code> suppresses the automatic browser launch.
+              </p>
+            </article>
+            <article class="note-card reveal">
+              <h3 class="note-k">Tests</h3>
+              <p>
+                <code class="inline-code">npm test</code> runs the unit and integration tests;
+                <code class="inline-code">npm run test:e2e</code> drives the Playwright spec with
+                system Chrome.
+              </p>
+            </article>
+            <a
+              class="btn btn-ghost quick-readme"
+              href="https://github.com/KMCdev/MegaVidPlayer#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Read the README on GitHub</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FAQ</p>
+          <h2 id="faq-title">Questions, <span class="grad-text">answered straight.</span></h2>
+          <p class="section-lede">
+            Everything below is how the app actually behaves — no marketing math.
+          </p>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Is there a hosted version I can just open?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                No. MegaVidPlayer runs on your own computer: a small Node.js server bound to
+                <code class="inline-code">127.0.0.1</code> serves the app and streams MEGA bytes
+                through it. This site is only a static landing page — there is no hosted demo and
+                nothing is uploaded. Clone the repo and run <code class="inline-code">npm start</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do I need a MEGA account or an API key?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Neither. MegaVidPlayer only accepts public share links, which already carry their
+                decryption key in the link. There are no accounts, no API keys, no database and no
+                telemetry.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Are my links or videos stored or logged?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                No. The pasted link stays in the input box — nothing is written to
+                <code class="inline-code">localStorage</code>,
+                <code class="inline-code">sessionStorage</code>, cookies, history or the URL. Media is
+                fetched over HTTPS, decrypted in memory and streamed straight to the browser; nothing
+                is saved to disk. The server never logs links, keys, tokens or raw upstream error
+                messages.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do password-protected links work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                No. A link hash starting with <code class="inline-code">P!</code> is detected before
+                any network access and refused with
+                <code class="inline-code">PASSWORD_UNSUPPORTED</code>. MegaVidPlayer never bypasses
+                passwords, access controls or DRM; it only resolves links whose decryption key is
+                already in the public link.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Which formats can it play?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                By filename extension: MP4, M4V, WebM, OGV and OGG (which may be audio-only). MOV is
+                playable, with the warning that QuickTime playback varies by browser. MKV, AVI, WMV,
+                FLV, MPG/MPEG, TS/M2TS and 3GP are listed inside folders but disabled with a reason.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>A file is listed as playable — why won’t it play?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Codecs come from the browser, not from MegaVidPlayer. All four players drive the
+                browser’s own <code class="inline-code">&lt;video&gt;</code> element, so a codec the
+                browser can’t decode — H.265/HEVC, AV1 in older browsers, AC-3/DTS audio, many
+                <code class="inline-code">.mov</code> files — fails the same way everywhere and the
+                stage shows a playback error. Remux or transcode to MP4 (H.264 + AAC) or WebM
+                (VP8/VP9/AV1 + Opus/Vorbis) for the widest support; the app itself never transcodes.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How do the four players work — is the pick really random?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Yes. Before every playback the app picks uniformly from Native HTML5, Plyr, Video.js
+                and ArtPlayer using <code class="inline-code">crypto.getRandomValues</code> with
+                rejection sampling, so there is no modulo bias. Shuffle player picks uniformly from
+                the other three, destroys the current player and mounts a fresh one for the same file
+                without calling <code class="inline-code">/api/open</code> again. Add
+                <code class="inline-code">?player=native</code>,
+                <code class="inline-code">?player=plyr</code>,
+                <code class="inline-code">?player=videojs</code> or
+                <code class="inline-code">?player=artplayer</code> to the app URL to force one and
+                disable Shuffle. Only the chosen player’s local assets are loaded, lazily; if a vendor
+                script fails or takes longer than 15 seconds, the app falls back to Native HTML5.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Is there a folder size limit?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Yes: a folder may hold up to 200 video entries, nest 12 levels deep and visit 20,000
+                nodes. Beyond that the server returns 413
+                <code class="inline-code">FOLDER_TOO_LARGE</code>. For bigger collections, share a
+                subfolder or use direct file links.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What happens when MEGA rate-limits or my quota runs out?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                MEGA’s quota and rate limits are mapped to a clean 429
+                <code class="inline-code">RATE_LIMITED</code> with a
+                <code class="inline-code">Retry-After</code> hint clamped to 1–3600 seconds (60 by
+                default), mirrored in the JSON body and shown as “MEGA’s transfer quota is busy”.
+                MegaVidPlayer never works around MEGA’s limits — MEGA’s transfer quota still applies
+                to anything you stream.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>What do I need to run it?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-body">
+              <p>
+                Node.js 22.18.0+ on the 22.x line or 24.11.0+ (odd-numbered 23.x is not supported), a
+                modern browser, and Windows, macOS or Linux. <code class="inline-code">npm install --omit=dev</code>
+                installs the single runtime dependency, <code class="inline-code">megajs</code> 1.3.10
+                — the vendored player assets already live in the repo, and there is no build step.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="cta reveal">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Local by design</p>
+          <h2 id="cta-title">Your link. Your machine. <span class="grad-text">Your player.</span></h2>
+          <p class="cta-text">
+            Clone the repo, run four commands and paste a public MEGA link. No sign-up, no upload,
+            nothing written to disk.
+          </p>
+          <div class="cta-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/KMCdev/MegaVidPlayer"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>View on GitHub</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 17 17 7M9 7h8v8"></path>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#quick-start">Back to the quick start</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="MegaVidPlayer — back to top">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="brand-grad-foot" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#6ff2c8"></stop>
+                  <stop offset="0.55" stop-color="#38bdf8"></stop>
+                  <stop offset="1" stop-color="#7c8cff"></stop>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="56" height="56" rx="17" fill="url(#brand-grad-foot)"></rect>
+              <path d="M25.5 19.5v25l19-12.5-19-12.5Z" fill="#05131c"></path>
+              <circle cx="50" cy="15" r="5" fill="#ffb35c" stroke="#07131c" stroke-width="2.5"></circle>
+            </svg>
+            <span class="brand-word">MegaVid<span class="brand-accent">Player</span></span>
+          </a>
+          <p class="footer-tag">A tiny local player for public MEGA files and folders.</p>
+        </div>
+
+        <p class="footer-disclaimer">
+          MegaVidPlayer is an unofficial, locally-run tool. Not affiliated with, endorsed by, or
+          connected to MEGA (Mega Limited) or the authors of Plyr, Video.js or ArtPlayer. “MEGA” is
+          used only to describe compatibility.
+        </p>
+        <p class="footer-disclaimer">
+          Use it only with public share links you’re entitled to view, and respect copyright and
+          MEGA’s Terms of Service.
+        </p>
+
+        <ul class="footer-links">
+          <li>
+            <a href="https://github.com/KMCdev/MegaVidPlayer" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+          </li>
+          <li>
+            <a href="https://github.com/KMCdev/MegaVidPlayer#readme" target="_blank" rel="noopener noreferrer">README</a>
+          </li>
+          <li>
+            <a
+              href="https://github.com/KMCdev/MegaVidPlayer/blob/main/THIRD_PARTY_NOTICES.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Third-party notices</a
+            >
+          </li>
+          <li>
+            <a href="https://mega.io/terms" target="_blank" rel="noopener noreferrer">MEGA Terms</a>
+          </li>
+        </ul>
+
+        <div class="footer-base">
+          <p>This page is static: no trackers, no CDNs, no third-party requests.</p>
+          <p>© 2026 MegaVidPlayer</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
