@@ -1,26 +1,49 @@
 # MegaVidPlayer
 
-A loopback-only local web player for public MEGA video links. Paste a MEGA
-file or folder link, press **Watch**, and the video streams from MEGA through a
-small Node.js server on `127.0.0.1` — nothing is downloaded to disk, nothing is
-uploaded, and no link or key is saved or logged. Each playback picks one of
-four players (Native HTML5, Plyr, Video.js or ArtPlayer) at random, loading
-only that player's local assets.
+A browser-based web player for public MEGA video links, with an optional local
+Node.js app. Paste a MEGA file or folder link, press **Watch**, and the video
+streams straight from MEGA — nothing is downloaded to disk, nothing is
+uploaded, and no link or key is saved or logged. In the hosted player
+(<https://megavidplayer.web.app/player/>) the link is resolved in the page by a
+vendored `megajs` browser bundle and media is fetched, decrypted in memory by a
+Service Worker and played in the browser. The optional local app does the same
+through a small Node.js server on `127.0.0.1`. Each playback picks one of four
+players (Native HTML5, Plyr, Video.js or ArtPlayer) at random, loading only
+that player's assets.
 
-Website: <https://megavidplayer.web.app/> · Source: <https://github.com/KMCdev/MegaVidPlayer>
+Website: <https://megavidplayer.web.app/> · Player: <https://megavidplayer.web.app/player/> · Source: <https://github.com/KMCdev/MegaVidPlayer>
 
 - No accounts, no API keys, no database, no telemetry.
-- No bundler or build step: plain HTML, CSS and ES modules, served locally.
-- No external requests from the page: no CDNs, remote fonts, analytics or
-  third-party images.
+- No bundler or build step: plain HTML, CSS and ES modules, served as static
+  files (by the local Node app, or under `/player/` on the website).
+- No third-party assets from other origins: no CDNs, remote fonts, analytics or
+  third-party images. The landing page makes no external requests; the hosted
+  player makes direct HTTPS requests only to MEGA's API and storage hosts.
 - Runtime dependencies: `megajs` only (plus its transitive `pumpify` /
-  `stream-skip` tree). The three third-party players are vendored under
-  `public/vendor/` and loaded lazily by the browser.
+  `stream-skip` tree). The local app loads it in Node; the hosted player ships
+  the vendored `megajs` browser bundle
+  (`website/public/player/vendor/megajs/main.browser-es.mjs`). The three
+  third-party players are vendored under `public/vendor/` (and
+  `website/public/player/vendor/`) and loaded lazily by the browser.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for licenses and
 dependency notes.
 
 ## Quick start
+
+### Hosted player (nothing to install)
+
+Open <https://megavidplayer.web.app/player/>, paste a public MEGA file or
+folder link and press **Watch**. The page validates and resolves the link in
+your browser with the vendored `megajs` bundle, mints an in-memory token for
+each playable item, and a Service Worker (`/player/sw.js`) fetches the
+requested byte ranges from MEGA and decrypts them with WebCrypto
+(AES-128-CTR). Requires a modern browser (Chrome, Edge, Firefox or Safari) and
+a direct HTTPS connection to MEGA.
+
+### Optional local app
+
+Prefer to run it yourself? The Node.js app below is optional.
 
 Requirements: **Node.js 22.18.0+ on the 22.x line or 24.11.0+** (the server
 checks this at startup before loading the app or `megajs`; odd-numbered Node
@@ -110,7 +133,7 @@ many `.mov` files. The stage shows a playback error if the browser rejects the
 source. For the widest support, remux or transcode to MP4 (H.264 + AAC) or
 WebM (VP8/VP9/AV1 + Opus/Vorbis). MegaVidPlayer does not transcode.
 
-> Note: files are identified by extension only; the server does not inspect
+> Note: files are identified by extension only; the app does not inspect
 > container bytes or codecs.
 
 ## Player picker
@@ -132,19 +155,21 @@ How the choice works:
   rejection sampling, so there is no modulo bias.
 - **Shuffle player.** Picks uniformly from the *other three* players, destroys
   the current player, and mounts a fresh player for the same file. Shuffling
-  never calls `/api/open` again and therefore never re-resolves the link. The
+  never re-resolves the link (in the local app `/api/open` is called once per
+  link; in the hosted player the link is resolved once in the page). The
   player is also re-picked at random for each new folder entry or link.
 - **Force a player.** Add `?player=native`, `?player=plyr`, `?player=videojs`
   or `?player=artplayer` to the page URL. A recognised value is used for every
   playback and **disables the Shuffle button**, with a title explaining that
   the URL parameter fixes the player. An unknown value (for example
   `?player=bogus`) is ignored and random selection is used.
-- **Lazy local loading.** Only the selected player's CSS/JS is fetched, on
-  first use, from `/vendor/...` on the local server. Loaded assets are cached
-  in memory with a promise, so each script is requested at most once per page
-  load. Nothing vendor-related is fetched on the landing page, and the native
-  player never fetches vendor assets. Plyr is configured with local
-  `iconUrl` and `blankVideo` so it never contacts `cdn.plyr.io`.
+- **Lazy loading.** Only the selected player's CSS/JS is fetched, on first
+  use: from `/vendor/...` in the local app, from `/player/vendor/...` on the
+  website. Loaded assets are cached in memory with a promise, so each script
+  is requested at most once per page load. Nothing vendor-related is fetched
+  on the landing page, and the native player never fetches vendor assets. Plyr
+  is configured with self-hosted `iconUrl` and `blankVideo` so it never
+  contacts `cdn.plyr.io`.
 - **Safe fallback.** If a vendor script fails to load, times out (15 s), or
   does not define its global, the app falls back to the built-in HTML5 player
   and shows the note `"<Label> couldn't load — using the built-in player."`
@@ -156,6 +181,40 @@ How the choice works:
   `data-fallback="true"` when the built-in fallback is in use.
 
 ## How it works
+
+### Hosted player (`/player/`)
+
+```
+Browser tab (/player/index.html + app.js + resolve.js + styles.css)
+   ├─ resolves the link in-page   vendored megajs bundle (main.browser-es.mjs)
+   ├─ in-memory stream tokens     random 256-bit, per tab, never persisted
+   ▼
+Service Worker (/player/sw.js) ── GET /player/media/<token> (Range / 206 supported)
+   │  decrypts with WebCrypto (AES-128-CTR), streams straight to the <video>
+   │  HTTPS outbound to g.api.mega.co.nz and *.userstorage.mega.co.nz / .nz
+   ▼
+MEGA API + storage
+```
+
+1. The page validates the pasted link and resolves it in the browser with the
+   vendored `megajs` bundle, decrypting file and folder attributes in memory.
+   Each playable item gets an opaque, random 256-bit token held in page memory.
+2. When a video is chosen, the page registers the Service Worker and points
+   the player at `/player/media/<token>`. The Service Worker reads the stream
+   descriptor from the page, fetches the requested byte range from MEGA's CDN
+   over HTTPS, decrypts it with WebCrypto (AES-128-CTR) and responds with the
+   decrypted bytes. Seeking uses standard `Range` requests (`206 Partial
+   Content`); unsatisfiable ranges get `416`.
+3. The browser plays the bytes. Nothing is written to disk; there is no
+   first-party server in the middle — the site is static files.
+
+Limits in the hosted player are per tab and in memory: tokens live as long as
+the tab does, and there are no server-side stream caps. Stalled upstream reads
+are aborted after 30 s (same first-byte / stall timeouts as the local app);
+folder caps (200 videos, 12 levels, 20,000 nodes) are enforced before listing.
+MEGA quota errors surface as `RATE_LIMITED` with a retry hint.
+
+### Optional local app
 
 ```
 Browser (public/index.html + app.js + styles.css)
@@ -181,7 +240,7 @@ MEGA API + storage
    (`206 Partial Content`); unsatisfiable ranges get `416`.
 4. The browser plays the bytes. Nothing is written to disk on either side.
 
-`POST /api/open` responses look like:
+`POST /api/open` responses (local app) look like:
 
 ```json
 { "kind": "file", "item": { "token": "…", "name": "clip.mp4", "path": "clip.mp4", "size": 1234567, "mime": "video/mp4", "playable": true } }
@@ -199,9 +258,65 @@ Folder items include a relative display `path` (for example
 maps codes to friendly titles and never displays raw upstream text, HTML or
 stack traces.
 
+The hosted player keeps the same item shape and error codes in page memory
+(`PlayerError` in `resolve.js`, mapped to friendly messages by
+`describeOpenError()`). Service Worker responses for `/player/media/<token>`
+use the same `{ "error": { "code", "message", "retryAfter" } }` JSON body and
+HTTP statuses (e.g. 404 for an unknown token, 416 for a bad range).
+
 ## Privacy and security design
 
-MegaVidPlayer is built to run locally, for one person on one machine. The main properties are:
+MegaVidPlayer resolves and decrypts public MEGA links inside your browser, with
+an optional local Node.js app that does the same through a loopback server.
+
+### Hosted player (default)
+
+- **Static site, no server in the middle.** The landing page and `/player/` are
+  static files on Firebase Hosting. There is no first-party API, no upload and
+  no account. Links are resolved in the page by the vendored `megajs` browser
+  bundle; file and folder attributes are decrypted in memory.
+- **Service Worker streaming.** `/player/sw.js` serves `/player/media/<token>`:
+  it fetches the requested byte range from MEGA's CDN over HTTPS, decrypts it
+  with WebCrypto (AES-128-CTR) and answers the player's `Range` requests
+  (`206`; bad ranges `416`). Decrypted bytes go straight to the `<video>`
+  element and are never stored.
+- **In-memory tokens.** Media URLs use random 256-bit tokens (43-character
+  base64url) held only in page and Service Worker memory for the current tab.
+  They are not persisted and do not outlive the tab. There are no server-side
+  stream caps in the hosted player; the **30 min idle / 12 h absolute** expiry
+  and the **6 per token / 32 global** stream caps belong to the optional local
+  app.
+- **Network destinations.** The player page talks only to its own origin
+  (`/player/*`) and over HTTPS to `g.api.mega.co.nz` and
+  `*.userstorage.mega.co.nz` / `*.userstorage.mega.nz` — enforced by CSP
+  `connect-src`. No CDNs, remote fonts, analytics or third-party images.
+- **No browser storage.** Nothing is written to `localStorage`,
+  `sessionStorage`, cookies, history or the URL — the pasted link stays in the
+  input element.
+- **Safe DOM output.** The frontend contains no `innerHTML` usage;
+  MEGA-derived names, paths, warnings, reasons and error text are written with
+  `textContent`. Links are capped at 4096 characters and validated before any
+  network access.
+- **Defensive headers.** Every Hosting response carries a strict CSP,
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`,
+  `X-Frame-Options: DENY`, `Cross-Origin-Resource-Policy: same-origin`,
+  `Cross-Origin-Opener-Policy: same-origin`, `Permissions-Policy` and HSTS.
+  The landing page's CSP is
+  `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'
+  data:; font-src 'self'; base-uri 'none'; form-action 'none';
+  frame-ancestors 'none'`. `/player/**` widens only `style-src` with
+  `'unsafe-inline'` (vendored players), allows `data:`/`blob:` images and
+  media, adds `connect-src` for MEGA hosts and allows `worker-src 'self'
+  blob:`. `/player/sw.js` gets its own Service-Worker CSP limited to MEGA
+  hosts and is served `no-cache`.
+- **Clean failure.** Fetch errors, MEGA failures, bad ranges and an inactive
+  Service Worker all show friendly messages via `describeOpenError()` without
+  unhandled rejections. A failed new link never tears down a video that is
+  already playing or loaded.
+
+### Optional local app
+
+The Node.js app adds a loopback HTTP server with server-enforced boundaries:
 
 - **Loopback only.** The HTTP server listens on `127.0.0.1` and rejects any
   `Host` header other than `127.0.0.1:<port>` or `localhost:<port>` (bare
@@ -226,7 +341,7 @@ MegaVidPlayer is built to run locally, for one person on one machine. The main p
   messages; server log lines are fixed labels.
 - **No external requests from the page.** All assets — including Plyr's icon
   sprite and `blank.mp4` — are served from the local origin. Fonts are system
-  fonts. The page's CSP is:
+  fonts. The app page's CSP is:
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline';
   img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:;
   connect-src 'self'; base-uri 'none'; form-action 'none';
@@ -234,10 +349,8 @@ MegaVidPlayer is built to run locally, for one person on one machine. The main p
   There is no `unsafe-eval`, no inline `<script>`, and no inline event
   handler. `style-src 'unsafe-inline'` exists only so the vendored players can
   set inline styles (for example progress-bar widths).
-- **Safe DOM output.** The frontend contains no `innerHTML` usage; MEGA-derived
-  names, paths, warnings, reasons and error text are written with
-  `textContent`. Folder names are sanitized, and `Content-Disposition` values
-  are built without header injection.
+- **Safe DOM output.** Folder names are sanitized, and
+  `Content-Disposition` values are built without header injection.
 - **Defensive headers.** Every response includes CSP, `X-Content-Type-Options:
   nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,
   `Cross-Origin-Resource-Policy: same-origin` and `Cache-Control: no-store`.
@@ -249,38 +362,45 @@ MegaVidPlayer is built to run locally, for one person on one machine. The main p
 - **Limited input surface.** Request bodies are capped at 16 KiB (both
   `Content-Length` and chunked bodies), links at 4096 characters, and the JSON
   body must be an object with a string `url`.
-- **Clean failure.** Fetch errors, non-JSON responses, malformed JSON,
-  superseded requests and MEGA failures all show friendly alerts without
-  unhandled rejections. A failed new link never tears down a video that is
-  already playing or loaded.
+- **Clean failure.** Superseded requests, malformed JSON and MEGA failures
+  show friendly alerts without unhandled rejections; a failed new link never
+  tears down a video that is already playing or loaded.
 
 ## Limits
 
+The hosted player and the optional local app enforce the same folder, range
+and timeout bounds. Rows marked **local app** apply only to the Node.js
+server; the hosted player keeps tokens and streams in the browser tab.
+
 | Limit | Value | Result when exceeded |
 | --- | --- | --- |
-| Request body (`POST /api/open`) | 16 KiB | 413 `PAYLOAD_TOO_LARGE` |
-| Link length | 4096 characters | 400 `INVALID_URL` |
-| Videos per folder | 200 entries | 413 `FOLDER_TOO_LARGE` |
-| Folder nesting depth | 12 levels | 413 `FOLDER_TOO_LARGE` |
-| Folder traversal | 20,000 visited nodes | 413 `FOLDER_TOO_LARGE` |
-| Link resolution timeout | 30 s | 504 `UPSTREAM_TIMEOUT` |
-| First decrypted video byte | 30 s | 504 `UPSTREAM_TIMEOUT` |
-| Mid-stream stall (committed response) | 30 s without stream progress | response destroyed, upstream stopped, slot released |
+| Link length | 4096 characters | error (`INVALID_URL`) |
+| Videos per folder | 200 entries | `FOLDER_TOO_LARGE` (local app: 413) |
+| Folder nesting depth | 12 levels | `FOLDER_TOO_LARGE` (local app: 413) |
+| Folder traversal | 20,000 visited nodes | `FOLDER_TOO_LARGE` (local app: 413) |
+| Link resolution timeout | 30 s | `UPSTREAM_TIMEOUT` (local app: 504) |
+| First decrypted video byte | 30 s | `UPSTREAM_TIMEOUT` (local app: 504) |
+| Mid-stream stall | 30 s without stream progress | stream aborted, upstream stopped (local app: response destroyed and slot released) |
 | MEGA `/cs` API call | 10 s | upstream error, mapped to a safe message |
-| Download chunk retries | 2 retries per chunk (200 ms, 400 ms backoff) | 502 `UPSTREAM_ERROR` |
+| Download chunk retries (local app) | 2 retries per chunk (200 ms, 400 ms backoff) | 502 `UPSTREAM_ERROR` |
 | MEGA API `-3` retries | 4 retries inside `megajs` (2/4/8/16 s) | mapped upstream error |
-| Concurrent video connections | 2 per stream | — |
-| Large-file chunking (files > 1 MiB) | 256 KiB initial, +256 KiB increments, 1 MiB max | — |
+| Concurrent video connections (local app) | 2 per stream | — |
+| Large-file chunking (local app, files > 1 MiB) | 256 KiB initial, +256 KiB increments, 1 MiB max | — |
+| Hosted stream fetch (Service Worker) | 1 MiB progressive windows, 256 KiB WebCrypto decrypt chunks | — |
 | `Retry-After` hint | clamped to 1–3600 s | — |
-| Media tokens | 30 min idle / 12 h absolute | 404 `NOT_FOUND` |
-| Active streams | 6 per token, 32 global | 429 `TOO_MANY_STREAMS` (`Retry-After: 1`) |
-| Local port | 4173, then 4174–4193 (20 fallbacks) | exits with an error |
+| Media tokens (hosted) | random 256-bit, in-memory per tab | gone when the tab closes; 404 on unknown token |
+| Media tokens (local app) | 30 min idle / 12 h absolute | 404 `NOT_FOUND` |
+| Active streams (local app) | 6 per token, 32 global | 429 `TOO_MANY_STREAMS` (`Retry-After: 1`) |
+| Request body, `POST /api/open` (local app) | 16 KiB | 413 `PAYLOAD_TOO_LARGE` |
+| Local port (local app) | 4173, then 4174–4193 (20 fallbacks) | exits with an error |
 | Vendor script load (browser) | 15 s | falls back to Native HTML5 with a note |
 
 ### MEGA quota, 509 and rate limits
 
 MEGA sometimes rate-limits downloads or reports exhausted transfer quota.
-MegaVidPlayer maps those upstream conditions to clean local responses:
+MegaVidPlayer maps those upstream conditions to clean responses (the same
+error codes and messages in the hosted player; HTTP statuses from the local
+app):
 
 - Bandwidth/quota limits (including MEGA's `-4` / `ERATELIMIT`-style
   "Bandwidth limit reached" responses and HTTP 509) become
@@ -321,6 +441,11 @@ In every case the upstream is stopped and the active-stream slot is released
 exactly once.
 
 ### Error codes
+
+The HTTP column shows the local app's status codes. The hosted player raises
+the same codes from `resolve.js` (`PlayerError`) and Service Worker responses
+(404 unknown token, 416 bad range, 429 / 502 / 503 / 504 upstream), and maps
+them to the same friendly titles.
 
 | HTTP | Code | Meaning |
 | --- | --- | --- |
@@ -368,7 +493,9 @@ MegaVidPlayer/
 │     ├─ videojs/             video.min.js, video-js.min.css, LICENSE
 │     └─ artplayer/           artplayer.js, LICENSE
 ├─ scripts/
-│  └─ vendor.mjs              Rebuild public/vendor from pinned devDependencies
+│  ├─ vendor.mjs              Rebuild public/vendor from pinned devDependencies
+│  └─ sync-player.mjs         Sync player files, vendor assets and megajs browser
+│                             bundle into website/public/player/
 ├─ test/
 │  ├─ fake-mega.mjs           In-process fake MEGA API + encrypted storage for tests
 │  ├─ *.test.mjs              Unit and integration tests (node:test)
@@ -380,11 +507,17 @@ MegaVidPlayer/
 ├─ start.bat                  Windows launcher (checks runtime deps, installs if incomplete)
 ├─ package.json               Scripts and pinned dependencies
 ├─ package-lock.json
-├─ website/                   Static landing page (Firebase Hosting site "megavidplayer")
-│  ├─ public/                 index.html, styles.css, app.js, 404.html, favicon.svg, og.png, robots.txt
-│  ├─ firebase.json           Hosting headers (strict CSP), cache rules, cleanUrls
+├─ website/                   Static site (Firebase Hosting site "megavidplayer")
+│  ├─ public/                 Landing + hosted player
+│  │  ├─ index.html, styles.css, app.js  Landing page (strict CSP, no inline script/style)
+│  │  ├─ 404.html, favicon.svg, og.png, robots.txt
+│  │  └─ player/              Hosted browser player at /player/
+│  │     ├─ index.html, app.js, resolve.js, sw.js, styles.css
+│  │     └─ vendor/           plyr/, videojs/, artplayer/, megajs/main.browser-es.mjs
+│  ├─ firebase.json           Hosting headers (landing CSP, /player/** CSP, sw.js CSP),
+│  │                          cache rules, cleanUrls, trailingSlash
 │  ├─ .firebaserc             Default Firebase project (robloxaccountcreator)
-│  └─ README.md               Local preview and deploy notes
+│  └─ README.md               Layout, preview, headers and deploy notes
 ├─ THIRD_PARTY_NOTICES.md     Licenses and dependency notes
 └─ README.md
 ```
@@ -474,7 +607,25 @@ tag's `LICENSE` from GitHub only if it is missing locally). It is idempotent
 and needs network access only when the ArtPlayer license file is absent.
 Normal use of the app never needs `npm run vendor`.
 
+The hosted player's copies under `website/public/player/` are generated:
+
+```sh
+npm install                       # provides node_modules/megajs/dist/main.browser-es.mjs
+node scripts/sync-player.mjs
+```
+
+`scripts/sync-player.mjs` copies the shared stylesheet, the pinned player
+assets + licenses and `node_modules/megajs/dist/main.browser-es.mjs` into
+`website/public/player/` (`vendor/megajs/main.browser-es.mjs`), refusing a
+bundle that still mentions `sourceMappingURL`. It never touches the hosted-only
+source files (`index.html`, `app.js`, `resolve.js`, `sw.js`). Run it after
+`npm run vendor` or a dependency bump, then redeploy the site.
+
 ## Troubleshooting
+
+Most rows below concern the optional local Node app. The hosted player needs no
+install — if it fails, check the browser supports Service Workers and that
+direct HTTPS access to MEGA is available.
 
 | Symptom | What to check |
 | --- | --- |
@@ -500,14 +651,19 @@ Normal use of the app never needs `npm run vendor`.
 - **`megajs` 1.3.10 (MIT)** — the only runtime dependency (with transitive
   `pumpify` / `stream-skip` and their small stream helpers). The upstream
   repository was **archived on 2026-12-16**; the package is pinned and used
-  unchanged. It runs only on the server: it resolves links and streams/decrypts
-  media in memory, and nothing from it is served to the browser. Because the
-  library is unmaintained upstream, treat it as a frozen component. Known
-  quirks are contained in `src/mega.mjs` and `src/unhandled-rejections.mjs`:
-  non-2xx API responses expose only the status text, the multi-connection
-  download path can leave in-flight chunk fetches running after the stream is
-  stopped, and malformed folder listings can leave an unhandled rejection
-  behind (contained with a fixed log line so the server stays up).
+  unchanged. In the optional local app it runs on the server to resolve links
+  and stream/decrypt media in memory. The hosted player ships its browser
+  build as `website/public/player/vendor/megajs/main.browser-es.mjs` (synced
+  from `node_modules/megajs/dist/main.browser-es.mjs`) to resolve links in the
+  page; both are the same pinned 1.3.10 package. Because the library is
+  unmaintained upstream, treat it as a frozen component. Known quirks are
+  contained in `src/mega.mjs` and `src/unhandled-rejections.mjs`: non-2xx API
+  responses expose only the status text, the multi-connection download path
+  can leave in-flight chunk fetches running after the stream is stopped, and
+  malformed folder listings can leave an unhandled rejection behind (the
+  server contains it with a fixed log line so the process stays up; the hosted
+  player routes resolution through `resolve.js`, which catches and maps
+  failures).
 - **Plyr 3.8.5 (MIT)** — marked **deprecated on npm** (security updates only;
   upstream points new projects at Video.js 10). Pinned here as one of the
   picker's players. Its icon sprite (`plyr.svg`) and `blank.mp4` are vendored
@@ -525,13 +681,14 @@ Normal use of the app never needs `npm run vendor`.
   `public/vendor/plyr/blank.mp4` and the two 4-second test fixtures. Not
   distributed with the app and not required to run it.
 - **No bundler or framework** — the browser loads hand-written HTML/CSS/JS and
-  the pinned vendor files directly from the local server.
+  the pinned vendor files directly: from the local server in the Node app, or
+  from the static files under `website/public/` on the website.
 
 ## Legal and terms of use
 
-MegaVidPlayer is an unofficial, locally-run tool. It is **not affiliated with,
-endorsed by, or connected to MEGA** (Mega Limited) or to the authors of Plyr,
-Video.js or ArtPlayer. "MEGA" is used only to describe compatibility.
+MegaVidPlayer is an unofficial tool. It is **not affiliated with, endorsed by,
+or connected to MEGA** (Mega Limited) or to the authors of Plyr, Video.js or
+ArtPlayer. "MEGA" is used only to describe compatibility.
 
 - Use it only with public share links that you are entitled to access and
   view, and respect copyright and the rights of content owners.

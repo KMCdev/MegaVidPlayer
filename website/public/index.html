@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="dark">
-    <title>MegaVidPlayer — local MEGA video player</title>
+    <title>MegaVidPlayer — MEGA video player in your browser</title>
     <meta
       name="description"
-      content="Paste a public MEGA link and press play. MegaVidPlayer is a tiny local player for public MEGA files and folders: decrypted in memory, streamed over 127.0.0.1, never written to disk."
+      content="Paste a public MEGA link and press play. MegaVidPlayer opens public MEGA files and folders right in your browser: resolved in-page, decrypted in memory, streamed by a Service Worker, never written to disk."
     >
     <meta name="theme-color" content="#05080f">
     <link rel="canonical" href="https://megavidplayer.web.app/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MegaVidPlayer">
-    <meta property="og:title" content="MegaVidPlayer — local MEGA video player">
+    <meta property="og:title" content="MegaVidPlayer — MEGA video player in your browser">
     <meta
       property="og:description"
-      content="A tiny local player for public MEGA files and folders. Decrypted in memory, streamed over 127.0.0.1, never written to disk."
+      content="Open public MEGA files and folders right in your browser. Resolved in-page, decrypted in memory, streamed by a Service Worker, never written to disk."
     >
     <meta property="og:url" content="https://megavidplayer.web.app/">
     <meta property="og:image" content="https://megavidplayer.web.app/og.png">
@@ -25,13 +25,13 @@
     <meta property="og:image:height" content="630">
     <meta
       property="og:image:alt"
-      content="MegaVidPlayer — Paste a MEGA link. Press play. A tiny local player for public MEGA files and folders."
+      content="MegaVidPlayer — Paste a MEGA link. Press play. A browser MEGA video player."
     >
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="MegaVidPlayer — local MEGA video player">
+    <meta name="twitter:title" content="MegaVidPlayer — MEGA video player in your browser">
     <meta
       name="twitter:description"
-      content="A tiny local player for public MEGA files and folders. Decrypted in memory, streamed over 127.0.0.1, never written to disk."
+      content="Open public MEGA files and folders right in your browser. Resolved in-page, decrypted in memory, streamed by a Service Worker, never written to disk."
     >
     <meta name="twitter:image" content="https://megavidplayer.web.app/og.png">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -82,19 +82,11 @@
             <li><a class="nav-link" href="#quick-start">Quick start</a></li>
             <li><a class="nav-link" href="#faq">FAQ</a></li>
           </ul>
-          <a
-            class="btn btn-ghost btn-sm nav-cta"
-            href="https://github.com/KMCdev/MegaVidPlayer"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a class="btn btn-primary btn-sm nav-cta" href="/player/">
             <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path
-                fill="currentColor"
-                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
-              ></path>
+              <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
             </svg>
-            <span>GitHub</span>
+            <span>Open the player</span>
           </a>
         </nav>
       </div>
@@ -107,26 +99,29 @@
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>MEGA link → your browser</p>
             <h1 id="hero-title">Paste a MEGA link. <span class="grad-text">Press play.</span></h1>
             <p class="lede">
-              A tiny local player for public MEGA files and folders. Decrypted in memory, streamed
-              over 127.0.0.1, never written to disk.
+              Paste a public MEGA link and watch it right here in your browser. Resolved in-page,
+              decrypted in memory, streamed straight from MEGA — nothing written to disk, nothing to
+              install.
             </p>
             <div class="hero-actions">
+              <a class="btn btn-primary" href="/player/">
+                <span>Open the player</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+                </svg>
+              </a>
               <a
-                class="btn btn-primary"
+                class="btn btn-ghost"
                 href="https://github.com/KMCdev/MegaVidPlayer"
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <span>View on GitHub</span>
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M7 17 17 7M9 7h8v8"></path>
-                </svg>
               </a>
-              <a class="btn btn-ghost" href="#quick-start">Read the quick start</a>
             </div>
             <ul class="chips" aria-label="At a glance">
-              <li class="chip"><span class="chip-dot chip-dot--mint" aria-hidden="true"></span>Node 22.18+ / 24.11+</li>
-              <li class="chip"><span class="chip-dot chip-dot--cyan" aria-hidden="true"></span>Windows · macOS · Linux</li>
+              <li class="chip"><span class="chip-dot chip-dot--mint" aria-hidden="true"></span>Runs in your browser · no install</li>
+              <li class="chip"><span class="chip-dot chip-dot--cyan" aria-hidden="true"></span>Chrome · Edge · Firefox · Safari</li>
               <li class="chip"><span class="chip-dot chip-dot--warm" aria-hidden="true"></span>No accounts · no telemetry</li>
             </ul>
             <p class="honest-note">
@@ -134,7 +129,7 @@
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 11v5M12 7.4h.01"></path>
               </svg>
-              <span>Runs locally on Node.js — four commands in a terminal, then it’s live at 127.0.0.1:4173.</span>
+              <span>No install needed — the player runs entirely in your browser at /player/. Prefer a local copy? The Node.js app is still one clone away.</span>
             </p>
           </div>
 
@@ -149,7 +144,7 @@
                 <rect x="5" y="11" width="14" height="9" rx="2"></rect>
                 <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
               </svg>
-              <span>256-bit token · 30 min idle</span>
+              <span>256-bit token · in-memory</span>
             </div>
 
             <div class="deck-float deck-folder" aria-hidden="true">
@@ -256,7 +251,7 @@
               <p class="deck-caption-text">
                 <span class="deck-caption-dot" aria-hidden="true"></span>
                 <span
-                  >Stage preview — not real playback. Shuffle does what the app’s Shuffle button does:
+                  >Stage preview — not real playback. Shuffle does what the player’s Shuffle button does:
                   picks one of the other three players at random.</span
                 >
               </p>
@@ -287,11 +282,11 @@
           </li>
           <li class="stat reveal">
             <span class="stat-value">1</span>
-            <span class="stat-label">runtime dependency</span>
+            <span class="stat-label">dependency, bundled in the page</span>
           </li>
           <li class="stat reveal">
-            <span class="stat-value stat-value--addr">127.0.0.1</span>
-            <span class="stat-label">loopback only</span>
+            <span class="stat-value stat-value--addr">in-browser</span>
+            <span class="stat-label">no server in the middle</span>
           </li>
         </ul>
       </section>
@@ -301,8 +296,8 @@
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>How it works</p>
           <h2 id="how-title">Link in, frames out. <span class="grad-text">Nothing in between.</span></h2>
           <p class="section-lede">
-            One small Node server on your machine sits between the browser and MEGA. Four hops, no
-            upload, no temp files.
+            Your browser talks to MEGA directly. The link is resolved in the page, the media is
+            decrypted in a Service Worker. No server of ours in the middle, no upload, no temp files.
           </p>
         </header>
 
@@ -312,24 +307,27 @@
             <h3 class="step-title">Paste a link</h3>
             <p>
               Drop in a public MEGA file or folder URL — <code class="inline-code">mega.nz</code> or
-              <code class="inline-code">mega.co.nz</code>. It’s validated locally; password-protected
-              links never leave the page.
+              <code class="inline-code">mega.co.nz</code>. It’s validated in the page; password-protected
+              links never leave the browser.
             </p>
           </li>
           <li class="step card reveal">
             <span class="step-num" aria-hidden="true">02</span>
             <h3 class="step-title">Resolve &amp; mint tokens</h3>
             <p>
-              The Node server resolves the link with <code class="inline-code">megajs</code> and
-              mints an opaque 256-bit media token for each playable item. Tokens live in RAM only.
+              Your browser resolves the link with a vendored <code class="inline-code">megajs</code>
+              bundle — decrypting file and folder attributes in-page — and creates an in-memory
+              stream token for each playable item.
             </p>
           </li>
           <li class="step card reveal">
             <span class="step-num" aria-hidden="true">03</span>
             <h3 class="step-title">Stream &amp; decrypt (HTTP Range)</h3>
             <p>
-              The server asks MEGA for the requested byte range over HTTPS, decrypts it in memory and
-              pipes it back. Seeking uses standard Range requests (206); bad ranges get 416.
+              A Service Worker fetches the requested byte range from MEGA’s CDN over HTTPS, decrypts
+              it with WebCrypto (AES-128-CTR) and streams it to the
+              <code class="inline-code">&lt;video&gt;</code> element. Seeking uses standard Range
+              requests (206); bad ranges get 416.
             </p>
           </li>
           <li class="step card reveal">
@@ -337,7 +335,7 @@
             <h3 class="step-title">Press play</h3>
             <p>
               The browser plays the stream through one of four players, picked at random. Nothing is
-              written to disk on either side.
+              written to disk.
             </p>
           </li>
         </ol>
@@ -348,9 +346,9 @@
             <span class="arch-arrow" aria-hidden="true">→</span>
             <span class="arch-node">same-origin fetch</span>
             <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node arch-node--node">Node server · 127.0.0.1</span>
+            <span class="arch-node arch-node--node">Service Worker + WebCrypto</span>
             <span class="arch-arrow" aria-hidden="true">→</span>
-            <span class="arch-node">HTTPS (MEGA only)</span>
+            <span class="arch-node">HTTPS to MEGA API + CDN</span>
             <span class="arch-arrow" aria-hidden="true">→</span>
             <span class="arch-node arch-node--mega">MEGA</span>
           </div>
@@ -359,7 +357,7 @@
               <rect x="5" y="11" width="14" height="9" rx="2"></rect>
               <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
             </svg>
-            <span>Outbound allowlist: mega.nz / mega.co.nz. Redirects refused.</span>
+            <span>Network destinations: g.api.mega.co.nz and *.userstorage.mega.co.nz / *.userstorage.mega.nz only.</span>
           </p>
         </div>
       </section>
@@ -371,7 +369,7 @@
           <p class="section-lede">
             Every playback rolls the dice before it mounts. Four engines, one browser
             <code class="inline-code">&lt;video&gt;</code> element underneath, no favourites — and the
-            pick happens on your machine, not on a server.
+            pick happens in your browser, not on a server.
           </p>
         </header>
 
@@ -389,7 +387,7 @@
             <p>
               <strong>Shuffle, without re-resolving.</strong> Shuffle picks uniformly from the other
               three, destroys the current player and mounts a fresh one for the same file — no second
-              <code class="inline-code">/api/open</code> call.
+              link resolution.
             </p>
           </li>
           <li class="fact reveal">
@@ -399,16 +397,16 @@
               <code class="inline-code">?player=native</code>,
               <code class="inline-code">?player=plyr</code>,
               <code class="inline-code">?player=videojs</code> or
-              <code class="inline-code">?player=artplayer</code> to the app URL; Shuffle is disabled.
+              <code class="inline-code">?player=artplayer</code> to the player URL; Shuffle is disabled.
               Unknown values are ignored.
             </p>
           </li>
           <li class="fact reveal">
             <span class="fact-mark" aria-hidden="true"></span>
             <p>
-              <strong>Lazy local assets.</strong> Only the chosen player’s CSS and JS are fetched, on
-              first use, from <code class="inline-code">/vendor/…</code> on the local server. Native
-              fetches nothing.
+              <strong>Lazy assets.</strong> Only the chosen player’s CSS and JS are fetched, on first
+              use, from <code class="inline-code">/player/vendor/…</code> on this site. Native fetches
+              nothing.
             </p>
           </li>
           <li class="fact reveal">
@@ -476,10 +474,10 @@
       <section class="section" id="privacy" aria-labelledby="privacy-title">
         <header class="section-head reveal">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Privacy</p>
-          <h2 id="privacy-title">Your link stays <span class="grad-text">on your machine.</span></h2>
+          <h2 id="privacy-title">Your link stays <span class="grad-text">in your browser.</span></h2>
           <p class="section-lede">
-            MegaVidPlayer is built to run locally, for one person on one machine. The whole design
-            follows from that: loopback only, memory only, nothing to sign up for.
+            The hosted player resolves and decrypts everything inside your browser tab. Nothing is
+            sent to us — the site is static, and the only network calls go to MEGA.
           </p>
         </header>
 
@@ -491,14 +489,11 @@
                 <path d="M8 20h8M12 16v4"></path>
               </svg>
             </span>
-            <h3>Loopback only</h3>
+            <h3>No server in the middle</h3>
             <p>
-              The server listens on <code class="inline-code">127.0.0.1</code> and rejects any Host
-              header other than <code class="inline-code">127.0.0.1:&lt;port&gt;</code> or
-              <code class="inline-code">localhost:&lt;port&gt;</code> (403).
-              <code class="inline-code">/api/open</code> must also carry a matching Origin header;
-              anything else is refused. That blocks DNS-rebinding and cross-site calls, and other
-              machines on your network can’t reach it.
+              Links are resolved in the page and media is decrypted by a Service Worker. The player
+              talks only to MEGA’s API and storage hosts; the site itself is static files with no
+              first-party server, and nothing is uploaded.
             </p>
           </article>
           <article class="privacy-card card reveal">
@@ -514,8 +509,9 @@
             <p>
               No <code class="inline-code">localStorage</code>, no
               <code class="inline-code">sessionStorage</code>, no cookies, no history or URL writes —
-              the pasted link stays in the input box. The server never logs links, keys, tokens or
-              raw upstream errors.
+              the pasted link stays in the input box. There is no server of ours handling links: the
+              landing page and player are static files, and links, keys and tokens stay in page
+              memory.
             </p>
           </article>
           <article class="privacy-card card reveal">
@@ -527,12 +523,12 @@
                 <path d="m19 5 2 2"></path>
               </svg>
             </span>
-            <h3>RAM-only media tokens</h3>
+            <h3>In-memory stream tokens</h3>
             <p>
               Random 256-bit tokens (43-character base64url) guard every
-              <code class="inline-code">/media/&lt;token&gt;</code> URL. They live 30 minutes idle and
-              12 hours absolute, with 6 active streams per token and 32 globally. Tokens never leave
-              memory.
+              <code class="inline-code">/player/media/&lt;token&gt;</code> URL inside the Service
+              Worker. They exist only in page and worker memory for this tab. (The optional Node.js
+              app adds 30-minute idle / 12-hour absolute expiry and active-stream caps.)
             </p>
           </article>
           <article class="privacy-card card reveal">
@@ -547,7 +543,7 @@
             <p>
               No CDNs, remote fonts, analytics or third-party images. System fonts only, and every
               asset — including Plyr’s icon sprite and <code class="inline-code">blank.mp4</code> —
-              is served from the local origin.
+              is served from this site. The player page talks only to MEGA.
             </p>
           </article>
           <article class="privacy-card card reveal">
@@ -559,10 +555,11 @@
             </span>
             <h3>Defensive headers</h3>
             <p>
-              Every app response carries a strict CSP, <code class="inline-code">nosniff</code>,
+              Every site response carries a strict CSP, <code class="inline-code">nosniff</code>,
               <code class="inline-code">Referrer-Policy: no-referrer</code>,
               <code class="inline-code">X-Frame-Options: DENY</code> and
-              <code class="inline-code">Cross-Origin-Resource-Policy: same-origin</code>.
+              <code class="inline-code">Cross-Origin-Resource-Policy: same-origin</code>. The player
+              page adds inline styles for the vendored players and connections to MEGA.
             </p>
           </article>
           <article class="privacy-card card reveal">
@@ -575,17 +572,17 @@
             </span>
             <h3>Bounded input</h3>
             <p>
-              Request bodies capped at 16 KiB, links at 4096 characters, static files served from an
-              explicit allowlist, outbound HTTPS to MEGA hosts only (redirects refused), and generic
-              error text out.
+              Links capped at 4096 characters, folder caps enforced before listing, HTTPS to MEGA
+              hosts only, and generic error text out (never raw upstream errors).
             </p>
           </article>
         </div>
 
         <p class="privacy-foot">
           <span class="privacy-foot-dot" aria-hidden="true"></span>
-          One runtime dependency (<code class="inline-code">megajs</code> 1.3.10). No build step, no
-          accounts, no API keys, no database, no telemetry.
+          One runtime dependency (<code class="inline-code">megajs</code> 1.3.10), bundled into the
+          player page and used by the Node app. No build step, no accounts, no API keys, no database,
+          no telemetry.
         </p>
       </section>
 
@@ -627,7 +624,7 @@
             </ul>
             <p class="formats-note">
               Inside a folder, unsupported videos are still listed with the reason shown — e.g.
-              “MKV is not playable in browsers.” Identification is by extension only; the server never
+              “MKV is not playable in browsers.” Identification is by extension only; the app never
               inspects container bytes or codecs. For the widest support, remux or transcode to
               <strong>MP4 (H.264 + AAC)</strong> or <strong>WebM</strong>. MegaVidPlayer does not
               transcode.
@@ -639,21 +636,21 @@
               <li class="limit card reveal">
                 <span class="limit-k">Folder limits</span>
                 <span class="limit-v">200 videos · depth 12 · 20,000 nodes</span>
-                <p>Exceeding any of them returns 413 <code class="inline-code">FOLDER_TOO_LARGE</code>. Share a subfolder or use direct links.</p>
+                <p>Beyond that the player refuses the folder with <code class="inline-code">FOLDER_TOO_LARGE</code> (413 in the local Node app). Share a subfolder or use direct links.</p>
               </li>
               <li class="limit card reveal">
                 <span class="limit-k">Timeouts</span>
                 <span class="limit-v">30 s to resolve · 30 s to first byte · 30 s stall abort</span>
-                <p>A stream that goes quiet mid-transfer is destroyed, the upstream is stopped and the slot is released.</p>
+                <p>A stream that goes quiet mid-transfer is aborted on both the hosted player and the local app, which stops the upstream and releases the slot.</p>
               </li>
               <li class="limit card reveal">
                 <span class="limit-k">Ranges</span>
                 <span class="limit-v">206 Partial Content · 416 for unsatisfiable ranges</span>
-                <p>Seeking uses standard HTTP Range requests, so the server fetches only the bytes you need.</p>
+                <p>Seeking uses standard HTTP Range requests, so the Service Worker fetches only the bytes you need.</p>
               </li>
               <li class="limit card reveal">
                 <span class="limit-k">MEGA quota</span>
-                <span class="limit-v">429 + Retry-After, clamped to 1–3600 s (default 60)</span>
+                <span class="limit-v">RATE_LIMITED with a retry-after hint, clamped to 1–3600 s (default 60)</span>
                 <p>MEGA’s transfer quota still applies. When MEGA rate-limits, the app says so cleanly instead of working around it.</p>
               </li>
             </ul>
@@ -675,12 +672,15 @@
 
       <section class="section" id="quick-start" aria-labelledby="quick-title">
         <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Quick start</p>
-          <h2 id="quick-title">From clone to play <span class="grad-text">in four commands.</span></h2>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Quick start · optional local app</p>
+          <h2 id="quick-title">Prefer to run it yourself? <span class="grad-text">Clone to play in four commands.</span></h2>
           <p class="section-lede">
-            Requirements: <strong>Node.js 22.18.0+</strong> on the 22.x line or
-            <strong>24.11.0+</strong> (odd-numbered 23.x is not supported) plus a modern browser.
-            Windows, macOS and Linux all work.
+            The hosted player needs nothing but a browser — open
+            <code class="inline-code">/player/</code> and paste a link. To run your own copy
+            instead, you’ll need <strong>Node.js 22.18.0+</strong> on the 22.x line or
+            <strong>24.11.0+</strong> (odd-numbered 23.x is not supported) plus a modern browser;
+            Windows, macOS and Linux all work. The Node app binds its own server to
+            <code class="inline-code">127.0.0.1</code> only.
           </p>
         </header>
 
@@ -777,15 +777,17 @@
         <div class="faq-list">
           <details class="faq-item">
             <summary>
-              <span>Is there a hosted version I can just open?</span>
+              <span>Can I use MegaVidPlayer right here in my browser?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-body">
               <p>
-                No. MegaVidPlayer runs on your own computer: a small Node.js server bound to
-                <code class="inline-code">127.0.0.1</code> serves the app and streams MEGA bytes
-                through it. This site is only a static landing page — there is no hosted demo and
-                nothing is uploaded. Clone the repo and run <code class="inline-code">npm start</code>.
+                Yes — open <code class="inline-code">/player/</code>. The player page
+                resolves public MEGA links in your browser, decrypts file and folder attributes
+                in-page with a vendored <code class="inline-code">megajs</code> bundle and streams
+                media through a Service Worker using WebCrypto. The site stays static: no upload, no
+                server of ours, and nothing to install. The Node.js app remains available if you
+                prefer running locally.
               </p>
             </div>
           </details>
@@ -815,8 +817,9 @@
                 <code class="inline-code">localStorage</code>,
                 <code class="inline-code">sessionStorage</code>, cookies, history or the URL. Media is
                 fetched over HTTPS, decrypted in memory and streamed straight to the browser; nothing
-                is saved to disk. The server never logs links, keys, tokens or raw upstream error
-                messages.
+                is saved to disk. There is no server of ours to log them — the hosted player is
+                static files; the optional local app never logs links, keys, tokens or raw upstream
+                errors either.
               </p>
             </div>
           </details>
@@ -879,13 +882,14 @@
                 and ArtPlayer using <code class="inline-code">crypto.getRandomValues</code> with
                 rejection sampling, so there is no modulo bias. Shuffle player picks uniformly from
                 the other three, destroys the current player and mounts a fresh one for the same file
-                without calling <code class="inline-code">/api/open</code> again. Add
+                without re-resolving the link. Add
                 <code class="inline-code">?player=native</code>,
                 <code class="inline-code">?player=plyr</code>,
                 <code class="inline-code">?player=videojs</code> or
-                <code class="inline-code">?player=artplayer</code> to the app URL to force one and
-                disable Shuffle. Only the chosen player’s local assets are loaded, lazily; if a vendor
-                script fails or takes longer than 15 seconds, the app falls back to Native HTML5.
+                <code class="inline-code">?player=artplayer</code> to the player URL to force one and
+                disable Shuffle. Only the chosen player’s assets are loaded lazily from this site
+                (<code class="inline-code">/player/vendor/…</code>); if a vendor script fails or takes
+                longer than 15 seconds, the app falls back to Native HTML5.
               </p>
             </div>
           </details>
@@ -898,7 +902,7 @@
             <div class="faq-body">
               <p>
                 Yes: a folder may hold up to 200 video entries, nest 12 levels deep and visit 20,000
-                nodes. Beyond that the server returns 413
+                nodes. Beyond that the player refuses the folder with
                 <code class="inline-code">FOLDER_TOO_LARGE</code>. For bigger collections, share a
                 subfolder or use direct file links.
               </p>
@@ -912,12 +916,11 @@
             </summary>
             <div class="faq-body">
               <p>
-                MEGA’s quota and rate limits are mapped to a clean 429
-                <code class="inline-code">RATE_LIMITED</code> with a
-                <code class="inline-code">Retry-After</code> hint clamped to 1–3600 seconds (60 by
-                default), mirrored in the JSON body and shown as “MEGA’s transfer quota is busy”.
-                MegaVidPlayer never works around MEGA’s limits — MEGA’s transfer quota still applies
-                to anything you stream.
+                MEGA’s quota and rate limits are mapped to
+                <code class="inline-code">RATE_LIMITED</code> with a retry hint clamped to 1–3600
+                seconds (60 by default) and the message “MEGA’s transfer quota is busy”. MegaVidPlayer
+                never works around MEGA’s limits — MEGA’s transfer quota still applies to anything you
+                stream.
               </p>
             </div>
           </details>
@@ -929,8 +932,11 @@
             </summary>
             <div class="faq-body">
               <p>
-                Node.js 22.18.0+ on the 22.x line or 24.11.0+ (odd-numbered 23.x is not supported), a
-                modern browser, and Windows, macOS or Linux. <code class="inline-code">npm install --omit=dev</code>
+                Nothing to run it in your browser: open
+                <code class="inline-code">/player/</code> in a modern browser (Chrome, Edge,
+                Firefox, Safari). To run the optional local Node.js app, you need Node.js 22.18.0+ on
+                the 22.x line or 24.11.0+ (odd-numbered 23.x is not supported), a modern browser, and
+                Windows, macOS or Linux. <code class="inline-code">npm install --omit=dev</code>
                 installs the single runtime dependency, <code class="inline-code">megajs</code> 1.3.10
                 — the vendored player assets already live in the repo, and there is no build step.
               </p>
@@ -941,25 +947,27 @@
 
       <section class="cta-band" aria-labelledby="cta-title">
         <div class="cta reveal">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Local by design</p>
-          <h2 id="cta-title">Your link. Your machine. <span class="grad-text">Your player.</span></h2>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Private by design</p>
+          <h2 id="cta-title">Your link. Your browser. <span class="grad-text">Your player.</span></h2>
           <p class="cta-text">
-            Clone the repo, run four commands and paste a public MEGA link. No sign-up, no upload,
-            nothing written to disk.
+            Open the player, paste a public MEGA link and press play. No sign-up, no upload, no
+            install, nothing written to disk. The Node.js app is there if you want it local.
           </p>
           <div class="cta-actions">
+            <a class="btn btn-primary" href="/player/">
+              <span>Open the player</span>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5.5v13l10.5-6.5L8 5.5Z"></path>
+              </svg>
+            </a>
             <a
-              class="btn btn-primary"
+              class="btn btn-ghost"
               href="https://github.com/KMCdev/MegaVidPlayer"
               target="_blank"
               rel="noopener noreferrer"
             >
               <span>View on GitHub</span>
-              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M7 17 17 7M9 7h8v8"></path>
-              </svg>
             </a>
-            <a class="btn btn-ghost" href="#quick-start">Back to the quick start</a>
           </div>
         </div>
       </section>
@@ -983,13 +991,13 @@
             </svg>
             <span class="brand-word">MegaVid<span class="brand-accent">Player</span></span>
           </a>
-          <p class="footer-tag">A tiny local player for public MEGA files and folders.</p>
+          <p class="footer-tag">A tiny MEGA player for public files and folders — in your browser, with an optional local app.</p>
         </div>
 
         <p class="footer-disclaimer">
-          MegaVidPlayer is an unofficial, locally-run tool. Not affiliated with, endorsed by, or
-          connected to MEGA (Mega Limited) or the authors of Plyr, Video.js or ArtPlayer. “MEGA” is
-          used only to describe compatibility.
+          MegaVidPlayer is an unofficial tool. Not affiliated with, endorsed by, or connected to
+          MEGA (Mega Limited) or the authors of Plyr, Video.js or ArtPlayer. “MEGA” is used only to
+          describe compatibility.
         </p>
         <p class="footer-disclaimer">
           Use it only with public share links you’re entitled to view, and respect copyright and
@@ -1017,7 +1025,7 @@
         </ul>
 
         <div class="footer-base">
-          <p>This page is static: no trackers, no CDNs, no third-party requests.</p>
+          <p>This page is static: no trackers, no CDNs, no third-party requests. The player page talks only to MEGA.</p>
           <p>© 2026 MegaVidPlayer</p>
         </div>
       </div>

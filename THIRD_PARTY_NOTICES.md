@@ -1,29 +1,47 @@
 # Third-Party Notices
 
-MegaVidPlayer bundles the browser assets below under `public/vendor/` and uses
-`megajs` at runtime. All third-party components remain under their own licenses.
+MegaVidPlayer bundles the browser assets below under `public/vendor/` and
+`website/public/player/vendor/` and uses `megajs` at runtime (in the Node.js
+app and, as its browser build, in the hosted player). All third-party
+components remain under their own licenses.
 
-## Runtime dependency (server-side only)
+## Runtime dependency
 
 ### megajs 1.3.10
 
 - License: MIT
 - Source: https://github.com/qgustavor/mega (npm package `megajs@1.3.10`)
+- Where it ships:
+  - Local Node.js app: loaded from `node_modules/` (pinned in
+    `package-lock.json`); nothing from megajs is copied into `public/vendor/`.
+  - Hosted player: `website/public/player/vendor/megajs/main.browser-es.mjs` —
+    the browser ES module build from
+    `node_modules/megajs/dist/main.browser-es.mjs`, synced by
+    `scripts/sync-player.mjs` and served to the browser at `/player/`.
 - Notes: Unofficial JavaScript SDK for MEGA. The upstream project was archived on
-  2026-12-16. Used only on the server to resolve share links and stream/decrypt
-  media in memory; nothing from megajs is served to the browser.
+  2026-12-16. In the optional local app it runs on the server to resolve share
+  links and stream/decrypt media in memory. The hosted player loads the
+  browser build (`main.browser-es.mjs`) to resolve share links and decrypt
+  file/folder attributes in page memory; the Service Worker then decrypts
+  media ranges fetched from MEGA's CDN with WebCrypto (AES-128-CTR). The
+  bundle is pinned to the same `megajs@1.3.10` package and is not modified
+  (its `sourceMappingURL`-free build is copied verbatim; the sync script
+  refuses a bundle that mentions `sourceMappingURL`).
 - Known quirks contained by MegaVidPlayer (the package itself is used
   unchanged, pinned at 1.3.10):
   - Non-2xx API responses are surfaced only as
-    `Error("Server returned error: <statusText>")`; `src/mega.mjs` maps that
-    status text (429 / 503 / 504 / generic 502) without forwarding raw text.
+    `Error("Server returned error: <statusText>")`; `src/mega.mjs` (local app)
+    and `website/public/player/resolve.js` (hosted player) map that status text
+    (429 / 503 / 504 / generic 502) without forwarding raw text.
   - The multi-connection download path has no abort signal for in-flight chunk
     fetches, so stopping a stream cannot cancel a fetch already in progress;
     those fetches are bounded by the per-stream stall timeout and their
     rejections are consumed.
-  - Malformed folder listings can leave an unhandled rejection behind;
-    `src/unhandled-rejections.mjs` (installed by `server.mjs`) contains it with
-    a fixed log line that never includes URLs, keys, tokens or raw errors.
+  - Malformed folder listings can leave an unhandled rejection behind; in the
+    local app `src/unhandled-rejections.mjs` (installed by `server.mjs`)
+    contains it with a fixed log line that never includes URLs, keys, tokens or
+    raw errors, and the hosted player's `resolve.js` catches resolution
+    failures.
   - `File.download` treats `options.end || null` as absent for `end: 0`, so
     ranges whose last byte is 0 are widened to a non-zero end before reaching
     the library.
@@ -39,6 +57,10 @@ MegaVidPlayer bundles the browser assets below under `public/vendor/` and uses
 - These are the only runtime dependencies; there is no web framework.
 
 ## Vendored browser assets
+
+Each player below is vendored under `public/vendor/` for the local app and
+copied (with its license file) to `website/public/player/vendor/` by
+`scripts/sync-player.mjs` for the hosted player at `/player/`.
 
 ### Plyr 3.8.5
 
@@ -113,7 +135,13 @@ MegaVidPlayer bundles the browser assets below under `public/vendor/` and uses
 
 ## Notes
 
-- License files under `public/vendor/` are not exposed by the local HTTP server.
+- License files under `public/vendor/` are not exposed by the local HTTP
+  server. Their copies under `website/public/player/vendor/` (plus the megajs
+  bundle) are static files of the hosted site and are served with it.
 - `npm run vendor` copies the pinned dist files, strips source map references,
   and verifies required files. It reuses an existing `blank.mp4` and ArtPlayer
   `LICENSE` if already present.
+- `node scripts/sync-player.mjs` copies the player assets, their license files
+  and `node_modules/megajs/dist/main.browser-es.mjs` into
+  `website/public/player/` after `npm install` (run `npm run vendor` first if
+  the pinned player files changed).
